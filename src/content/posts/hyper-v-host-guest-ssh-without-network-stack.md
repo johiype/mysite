@@ -54,7 +54,7 @@ To load Hyper-V’s module:
 
 You may also have to auto load theses modules on system boot by adding them under `/etc/modules-load.d/`
 
-## Create SystemD socket enabled SSH
+## Create socket activated SSH server through systemd 
 
 Create a systemd socket unit, `sshd-vsock.socket`,  that listens for incoming requests through a port exposed on vsock
 
@@ -71,21 +71,21 @@ Accept=yes
 WantedBy=sockets.target
 ```
 
-Then, it's corresponding service file,  `ssh-vsock@.service` to spawn an sshd process: 
+Then, it's corresponding service file,  `sshd-vsock@.service` to spawn an ssh server process: 
 
 ```bash
 [Unit]
 Description=OpenSSH per-connection daemon (VSOCK)
-After=auditd.service
 
 [Service]
+# Use an env file if you have any default options to pass
 EnvironmentFile=-/etc/default/ssh
 ExecStart=-/usr/sbin/sshd -i $SSHD_OPTS
 StandardInput=socket
 RuntimeDirectory=sshd
 ```
 
-Load the new socket unit files:
+Create a run time directory `mkdir -p /run/sshd`
 
 `systemctl daemon-reload`
 
@@ -114,5 +114,5 @@ Hyper-V provides a CLI tool hvc.exe to configure and interact with the hyperviso
 
 `ss -l --socket=vsock`
 
-#### Check systemd journals of sshd-vsock.socket
+#### Check systemd journals of ssh-vsock.socket
 

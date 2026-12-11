@@ -10,7 +10,7 @@ This is where I share the things I build and problems I encounter in the wild an
 ### My everyday admin tools
 
 - **Termial**: Tabby on Linux and Terminal on Windows
-- **Productivity improvements**: tmux, yazi, my *dotfiles* 
+- **Productivity improvements**: tmux, yazi, my [*dotfiles*](https://github.com/johiype/dotfiles)
 - **Editor**: nvim and vscode
 - **Brain dump / Note taking**: Notion, TriliumNotes (for sensitive/personal content), Linkwarden (bookmarking and archiving webpages)
 - **Data**: restic backup, rsync for file transfer

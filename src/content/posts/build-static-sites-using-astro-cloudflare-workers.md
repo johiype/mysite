@@ -150,5 +150,23 @@ Cloudflare then uses npm (or pnpm depending on the project) to build and use it�
     4. For Target URL: `https://${1}` with a status Code of 301 and enable *Preserve Query String*
     5. I’ll then ask you to create a DNS record for www. Just add a proxied A record for it and point it to 192.0.2.1 . This IP is just a dummy placeholder and acts as a front-end to Cloudflare’s routing engine so it redirects based on the set rules.
 
+## Adding 404 page
+
+1. Add a `404.astro` file inside your src/pages/ directory. My astro theme already came with it.
+
+2. Add `"not_found_handling": "404-page"` to your wrangler.jsonc file like below:
+
+```bash
+{
+  "name": "my-astro-app",
+  "compatibility_date": "2026-04-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
+```
+
+
 
 

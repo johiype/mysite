@@ -26,7 +26,7 @@ This is where I share the things I build and problems I encounter in the wild an
 - PairDrop - local file transfer
 - TriliumNotes - note taking
 - YT-FreshRSS - customized FreshRSS for personal YouTube front-end
-- Grafana - for system temperature readings and few other metrics
+- VictoriaMetrics and Grafana - for system temperature readings and few other metrics
 - AppRise - unified webhook based notification system
 
 <!-- Commented out an image for later reference
